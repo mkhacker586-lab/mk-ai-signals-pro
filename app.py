@@ -34,7 +34,7 @@ JS_PAYLOAD = """
         <style>
             #mk-master-panel {
                 width: 315px !important; min-height: 340px !important; max-height: 460px !important;
-                background: #06090f !important; border-radius: 16px !important;
+                background-color: #06090f !important; border-radius: 16px !important;
                 color: #fff !important; font-family: sans-serif !important;
                 box-sizing: border-box !important; border: 3px solid #00f0ff !important;
                 overflow: hidden !important; position: relative !important;
@@ -49,7 +49,7 @@ JS_PAYLOAD = """
             }
             #mk-theme-drawer {
                 position: absolute !important; top: 41px !important; left: 0 !important; width: 100% !important;
-                background: rgba(6, 9, 15, 0.98) !important; padding: 10px !important; box-sizing: border-box !important;
+                background-color: #06090f !important; padding: 10px !important; box-sizing: border-box !important;
                 display: none !important; max-height: 380px !important; overflow-y: auto !important; z-index: 200 !important;
                 border-bottom: 2px solid #00f0ff !important;
             }
@@ -59,6 +59,7 @@ JS_PAYLOAD = """
             .mk-screen {
                 padding: 14px !important; box-sizing: border-box !important; display: none !important;
                 width: 100% !important; height: calc(460px - 41px) !important; overflow-y: auto !important;
+                background-color: transparent !important;
             }
             .mk-screen::-webkit-scrollbar { width: 3px; }
             .mk-screen::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 3px; }
@@ -91,7 +92,7 @@ JS_PAYLOAD = """
             <div id="mk-panel-header">
                 <span>🚀 𝗠.𝗞 𝗔𝗜 𝗦𝗜𝗚𝗡𝗔𝗟𝗦 𝗣𝗥𝗢 🚀</span>
                 <div style="display:flex; gap:6px; align-items:center;">
-                    <span id="mk-toggle-themes-btn" style="cursor:pointer; font-size:10px; background:rgba(0,0,0,0.6); padding:3px 6px; border-radius:4px; font-weight:bold;">🎨 THEMES</span>
+                    <span id="mk-toggle-themes-btn" style="cursor:pointer; font-size:10px; background:rgba(0,0,0,0.6); padding:3px 6px; border-radius:4px; font-weight:bold;">🎨 THEMES (<span id="mk-theme-count">32</span>)</span>
                     <span id="mk-close-btn" style="cursor:pointer; font-weight:bold; margin-left:4px; font-size:13px;">✕</span>
                 </div>
             </div>
@@ -162,6 +163,7 @@ JS_PAYLOAD = """
 
     const masterPanel = shadow.getElementById('mk-master-panel');
     const miniIcon = shadow.getElementById('mk-floating-mini-icon');
+    const themeDrawer = shadow.getElementById('mk-theme-drawer');
 
     const MASTER_KEY = "MK586";
     const GITHUB_DATABASE_URL = "https://raw.githubusercontent.com/mkhacker586-lab/mk-database/main/allowed.json";
@@ -228,21 +230,22 @@ JS_PAYLOAD = """
         btn.className = 'mk-theme-btn';
         btn.innerText = t.name;
         btn.addEventListener('click', () => {
-            masterPanel.style.background = t.bg + " !important";
-            masterPanel.style.border = "3px solid " + t.border + " !important";
-            masterPanel.style.boxShadow = "0 0 35px " + t.border + "80 !important";
+            masterPanel.style.backgroundColor = t.bg;
+            masterPanel.style.border = "3px solid " + t.border;
+            masterPanel.style.boxShadow = "0 0 35px " + t.border + "80";
             shadow.getElementById('mk-panel-header').style.background = t.header;
+            themeDrawer.style.backgroundColor = t.bg;
+            themeDrawer.style.borderBottom = "2px solid " + t.border;
             miniIcon.style.borderColor = t.border;
             miniIcon.style.color = t.border;
             shadow.getElementById('mk-laser-picker').value = t.border;
-            shadow.getElementById('mk-theme-drawer').style.display = 'none';
+            themeDrawer.style.display = 'none';
         });
         themeGrid.appendChild(btn);
     });
 
     shadow.getElementById('mk-toggle-themes-btn').addEventListener('click', () => {
-        const td = shadow.getElementById('mk-theme-drawer');
-        td.style.display = td.style.display === 'none' ? 'block' : 'none';
+        themeDrawer.style.display = themeDrawer.style.display === 'none' ? 'block' : 'none';
     });
 
     let offsetX = 0, offsetY = 0, startTouchX = 0, startTouchY = 0, isDragging = false;
